@@ -40,3 +40,4 @@ yarn-error.*
 /ios
 /android
 .netlify
+node_modules
