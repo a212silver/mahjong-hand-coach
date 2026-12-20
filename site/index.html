@@ -31,6 +31,6 @@
     <!-- The root element for your Expo app. -->
     <div id="root"></div>
   <script src="/_expo/static/js/web/index-7a0c861cca3c04c56797339a4f19b9c5.js" defer></script>
-<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js'))</script>
+<script>if('serviceWorker' in navigator){const sw=navigator.serviceWorker,had=!!sw.controller;let done=false;sw.addEventListener('controllerchange',()=>{if(had&&!done){done=true;location.reload()}});addEventListener('load',()=>sw.register('/sw.js',{updateViaCache:'none'}).then(r=>{r.update();setInterval(()=>r.update(),30*60*1000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update()})}))}</script>
 </body>
 </html>

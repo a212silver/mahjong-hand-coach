@@ -12,5 +12,5 @@ self.addEventListener('fetch',e=>{{if(e.request.method!=='GET')return;
 """)
 h = open('index.html').read()
 h = h.replace('<link rel="icon" href="/favicon.ico"/>', '<link rel="icon" href="/favicon.ico"/><link rel="manifest" href="/manifest.webmanifest"/><meta name="theme-color" content="#0e5a43"/><link rel="apple-touch-icon" href="/apple-touch-icon.png"/>')
-h = h.replace('</body>', "<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js'))</script>\n</body>")
+h = h.replace('</body>', "<script>if('serviceWorker' in navigator){const sw=navigator.serviceWorker,had=!!sw.controller;let done=false;sw.addEventListener('controllerchange',()=>{if(had&&!done){done=true;location.reload()}});addEventListener('load',()=>sw.register('/sw.js',{updateViaCache:'none'}).then(r=>{r.update();setInterval(()=>r.update(),30*60*1000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update()})}))}</script>\n</body>")
 open('index.html', 'w').write(h)
