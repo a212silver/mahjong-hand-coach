@@ -73,7 +73,7 @@ function Coach({ t, card, year, onSaved }) {
   };
   const n = hand.length;
   return (
-    <ScrollView contentContainerStyle={{ paddingBottom: 40 }} keyboardShouldPersistTaps="handled">
+    <ScrollView contentContainerStyle={{ paddingBottom: 96 }} keyboardShouldPersistTaps="handled">
       <View style={s.felt}>
         <View style={s.seg}>
           {[['pre', 'Before Charleston'], ['post', 'After Charleston']].map(([k, l]) => (
@@ -163,7 +163,7 @@ function Results({ r, t }) {
 // ------------------------------------------------------------------ Learn
 function Learn({ t }) {
   return (
-    <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 40 }}>
+    <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 96 }}>
       <Text style={[s.h2, { color: t.ink }]}>Learn American Mah Jongg</Text>
       <Text style={[s.note, { color: t.mut, marginBottom: 6 }]}>The essentials, in the order you'll need them at the table.</Text>
       <View style={[s.wrapRow, { marginVertical: 8 }]}>{['1B', '5C', '9D', 'E', 'GD', 'RD', 'WD', 'F', 'J'].map(c => <Tile key={c} code={c} small />)}</View>
@@ -192,7 +192,7 @@ function MyCard({ t, card, setCard, year, setYear }) {
     setCard(txt); setYear(y); setYr(String(y)); setSaved('Saved on this phone.');
   };
   return (
-    <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 60 }} keyboardShouldPersistTaps="handled">
+    <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 96 }} keyboardShouldPersistTaps="handled">
       <Text style={[s.h2, { color: t.ink }]}>My card</Text>
       <Text style={[s.p, { color: t.ink }]}>Type the lines from your own NMJL card once a year. The coach then ranks exact lines instead of card sections. Everything stays on your phone.</Text>
       <Text style={[s.lbl, { color: t.mut }]}>Card year</Text>
@@ -220,7 +220,7 @@ function History({ t, tick }) {
   useEffect(() => { AsyncStorage.getItem(K_HIST).then(v => setList(JSON.parse(v || '[]'))).catch(() => {}); }, [tick]);
   const clear = async () => { try { await AsyncStorage.removeItem(K_HIST); } catch {} setList([]); };
   return (
-    <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 40 }}>
+    <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 96 }}>
       <Text style={[s.h2, { color: t.ink }]}>History</Text>
       {!list.length ? <Text style={[s.p, { color: t.mut }]}>No hands yet. Analyze one on the Coach tab.</Text> : null}
       {list.map(r => (
@@ -257,29 +257,28 @@ export default function App() {
           <Text style={s.h1}>Mahjong Hand Coach</Text>
           <Text style={s.sub}>Build your hand. Learn why it works.</Text>
         </View>
+        <View style={{ flexDirection: 'row', backgroundColor: C.felt }}>
+          {TABS.map(([k, l]) => (
+            <Pressable key={k} onPress={() => setTab(k)} style={s.tab} accessibilityRole="tab" accessibilityState={{ selected: tab === k }}>
+              <Text style={{ color: tab === k ? '#fff' : '#cfe6dc', fontWeight: tab === k ? '700' : '500', fontSize: 14 }}>{l}</Text>
+              <View style={[s.tabDot, { backgroundColor: tab === k ? C.red : 'transparent', marginTop: 6, marginBottom: 0 }]} />
+            </Pressable>
+          ))}
+        </View>
         <View style={{ flex: 1, backgroundColor: t.bg }}>
           {tab === 'coach' && <Coach t={t} card={card} year={year} onSaved={() => setTick(x => x + 1)} />}
           {tab === 'learn' && <Learn t={t} />}
           {tab === 'card' && <MyCard t={t} card={card} setCard={setCard} year={year} setYear={setYear} />}
           {tab === 'hist' && <History t={t} tick={tick} />}
         </View>
-        <SafeAreaView edges={['bottom']} style={{ backgroundColor: t.card, borderTopWidth: 1, borderColor: t.line }}>
-          <View style={{ flexDirection: 'row' }}>
-            {TABS.map(([k, l]) => (
-              <Pressable key={k} onPress={() => setTab(k)} style={s.tab} accessibilityRole="tab" accessibilityState={{ selected: tab === k }}>
-                <View style={[s.tabDot, { backgroundColor: tab === k ? C.red : 'transparent' }]} />
-                <Text style={{ color: tab === k ? t.ink : t.mut, fontWeight: tab === k ? '700' : '500', fontSize: 13 }}>{l}</Text>
-              </Pressable>
-            ))}
-          </View>
-        </SafeAreaView>
+        <SafeAreaView edges={['bottom']} style={{ backgroundColor: t.bg }} />
       </SafeAreaView>
     </SafeAreaProvider>
   );
 }
 
 const s = StyleSheet.create({
-  header: { backgroundColor: C.felt, paddingHorizontal: 16, paddingTop: 8, paddingBottom: 14 },
+  header: { backgroundColor: C.felt, paddingHorizontal: 16, paddingTop: 8, paddingBottom: 6 },
   h1: { color: '#fff', fontSize: 28, fontWeight: '800' },
   sub: { color: '#cfe6dc', marginTop: 2 },
   h2: { fontSize: 26, fontWeight: '800', marginBottom: 6 },
@@ -308,5 +307,5 @@ const s = StyleSheet.create({
   pat: { marginTop: 12, padding: 10, borderRadius: 10, fontWeight: '600', fontSize: 14 },
   input: { borderWidth: 1, borderRadius: 10, padding: 10, fontSize: 16 },
   tab: { flex: 1, alignItems: 'center', paddingVertical: 8, minHeight: 52, justifyContent: 'center' },
-  tabDot: { width: 18, height: 3, borderRadius: 2, marginBottom: 5 },
+  tabDot: { width: 28, height: 3, borderRadius: 2 },
 });
