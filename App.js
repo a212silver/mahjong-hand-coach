@@ -30,7 +30,9 @@ function Tile({ code, small, onPress, selected, badge, dim, label }) {
   const w = small ? 30 : 42, h = small ? 40 : 56;
   const body = (
     <View style={[s.tile, { width: w, height: h, opacity: dim ? 0.35 : 1 }, selected && { borderColor: C.red, borderWidth: 2 }]}>
-      <Text style={{ fontSize: small ? 14 : 20, fontWeight: f.bold ? '900' : '800', color: f.col || '#222' }}>{f.big}</Text>
+      {code === 'WD'
+        ? <View style={{ width: small ? 16 : 24, height: small ? 18 : 26, borderWidth: small ? 3 : 4, borderColor: '#111', borderRadius: 3 }} />
+        : <Text style={{ fontSize: small ? 14 : 20, fontWeight: f.bold ? '900' : '800', color: f.col || '#222' }}>{f.big}</Text>}
       <Text style={{ fontSize: small ? 7 : 9, fontWeight: f.bold ? '900' : '600', color: f.col || '#444', marginTop: 2 }}>{f.sm}</Text>
       {badge ? <View style={s.badge}><Text style={s.badgeT}>{badge}</Text></View> : null}
     </View>
